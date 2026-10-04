@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SWM standalone test fixture</title>
+  <link rel="stylesheet" href="/dist/swm.css">
+  <style>body { margin: 8px; font: 16px system-ui; } main { min-height: 200vh; }</style>
+</head>
+<body>
+  <main>
+    <h1>SenangWebs Modals</h1>
+    <button id="external">Page action</button>
+    <form id="form">
+      <div data-swm id="definition" data-swm-title="Container title" data-swm-bg-opacity="0.6">
+        <button type="button" data-swm-btn data-swm-title="Trigger title" id="trigger">Open modal</button>
+        <div data-swm-body><label for="copied-input">Name</label><input id="copied-input"><button type="button" id="last">Last action</button></div>
+      </div>
+    </form>
+    <div data-swm id="move" data-swm-title="Live content" data-swm-content-strategy="move">
+      <div data-swm-body><label for="live-input">Live name</label><input id="live-input" value="initial"><button type="button" id="live-button">Live action</button></div>
+    </div>
+    <div data-swm id="text" data-swm-title="Text content" data-swm-content-mode="text" data-swm-content-strategy="move" data-swm-footer="&lt;img src=x onerror=alert(1)&gt;">
+      <div data-swm-body>&lt;img src=x onerror=alert(1)&gt;</div>
+    </div>
+  </main>
+  <script src="/dist/swm.js"></script>
+</body>
+</html>

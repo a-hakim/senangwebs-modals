@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SenangWebs Modals — standalone examples</title>
+  <link rel="stylesheet" href="../dist/swm.css">
+  <style>
+    body { margin: 2rem auto; padding: 0 1rem; max-width: 48rem; font: 16px/1.5 system-ui; color: #171717; }
+    button, input { font: inherit; } section { margin-bottom: 2rem; }
+    label { display: block; } output { display: block; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>SenangWebs Modals</h1>
+  <p>These examples use the library CSS without a framework or reset.</p>
+  <section>
+    <h2>Text content</h2>
+    <div data-swm data-swm-title="Literal text" data-swm-content-mode="text">
+      <button type="button" data-swm-btn>Open text dialog</button>
+      <div data-swm-body>&lt;strong&gt;This markup stays literal.&lt;/strong&gt;</div>
+    </div>
+  </section>
+  <section>
+    <h2>Live content</h2>
+    <div data-swm id="liveExample" data-swm-title="Your draft" data-swm-content-strategy="move">
+      <button type="button" data-swm-btn>Open live editor</button>
+      <div data-swm-body>
+        <label for="draft">Draft</label><input id="draft" value="Edit this and reopen">
+        <button type="button" id="save">Save draft</button>
+      </div>
+    </div>
+    <output id="saved" aria-live="polite"></output>
+  </section>
+  <section>
+    <h2>Programmatic dialog</h2>
+    <button type="button" id="programmatic">Open programmatic dialog</button>
+  </section>
+  <script src="../dist/swm.js"></script>
+  <script>
+    document.querySelector('#save').addEventListener('click', () => {
+      document.querySelector('#saved').textContent = 'Saved: ' + document.querySelector('#draft').value;
+    });
+    document.querySelector('#programmatic').addEventListener('click', () => {
+      SWM.createModal({ title: 'Programmatic dialog', content: 'You can close this with Escape, the close button, or the overlay.', contentMode: 'text' });
+    });
+  </script>
+</body>
+</html>

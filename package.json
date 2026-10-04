@@ -1,19 +1,40 @@
 {
   "name": "senangwebs-modals",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Lightweight JavaScript library that enables easy creation and customization of modal dialogs using HTML data attributes.",
   "main": "dist/swm.js",
+  "module": "dist/swm.mjs",
+  "types": "dist/swm.d.cts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/swm.d.mts", "default": "./dist/swm.mjs" },
+      "require": { "types": "./dist/swm.d.cts", "default": "./dist/swm.js" },
+      "default": "./dist/swm.js"
+    },
+    "./css": { "types": "./dist/swm.css.d.ts", "default": "./dist/swm.css" },
+    "./dist/swm.js": { "types": "./dist/swm.d.cts", "default": "./dist/swm.js" },
+    "./dist/swm.mjs": { "types": "./dist/swm.d.mts", "default": "./dist/swm.mjs" },
+    "./dist/swm.css": { "types": "./dist/swm.css.d.ts", "default": "./dist/swm.css" },
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": true,
   "files": [
-    "dist/"
+    "dist/",
+    "CHANGELOG.md"
   ],
   "directories": {
     "example": "examples"
   },
   "scripts": {
-    "build": "webpack --mode production",
+    "build": "node scripts/build.cjs",
     "dev": "webpack --mode development --watch",
-    "prepublishOnly": "npm run build",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "prepublishOnly": "npm run build && npm test && npm run test:package",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:browser": "playwright test",
+    "test:install": "node scripts/install-browsers.cjs",
+    "test:package": "node scripts/check-package.mjs",
+    "check": "npm run build && npm test && npm run test:package && npm run test:browser"
   },
   "keywords": [
     "modal",
@@ -32,12 +53,16 @@
   },
   "homepage": "https://github.com/a-hakim/senangwebs-modals#readme",
   "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
     "@babel/core": "^7.25.8",
     "@babel/preset-env": "^7.25.8",
+    "@playwright/test": "^1.63.0",
     "babel-loader": "^9.2.1",
     "css-loader": "^7.1.2",
+    "jsdom": "^30.1.2",
     "mini-css-extract-plugin": "^2.9.1",
     "style-loader": "^4.0.0",
+    "typescript": "^7.0.2",
     "webpack": "^5.95.0",
     "webpack-cli": "^5.1.4"
   }

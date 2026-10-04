@@ -1,7 +1,7 @@
 ---
 name: senangwebs-modals
 description: Customizable modal dialogs via HTML data attributes or JavaScript API with positioning, animations, and accessibility.
-version: 1.1.1
+version: 1.2.0
 package: senangwebs-modals
 ---
 
@@ -10,9 +10,10 @@ package: senangwebs-modals
 ## Quick Reference
 
 - **Purpose**: Modal dialog system with declarative HTML and JS API
-- **Entry**: `dist/swm.js`
+- **Entry**: `dist/swm.js` (UMD/CommonJS), `dist/swm.mjs` (ESM); import CSS explicitly
 - **Dependencies**: none
-- **Scripts**: `npm run build`, `npm run dev`, `npm run prepublishOnly`
+- **Scripts**: `npm run build`, `npm run dev`, `npm test`, `npm run test:browser`, `npm run test:package`, `npm run check`
+- **Release version**: 1.2.0
 
 ## Workflow
 
@@ -36,6 +37,8 @@ Start in `C:\wamp64\www\sw-libraries\senangwebs-modals`. Read `README.md`, `pack
 | `data-swm-bg-blur` | Backdrop blur (px) |
 | `data-swm-z-index` | Overlay z-index |
 | `data-swm-footer` | Footer text |
+| `data-swm-content-mode` | `html` (trusted HTML, default) or `text` (literal body/footer text) |
+| `data-swm-content-strategy` | `copy` (default) or `move` (live nodes, restored on cleanup); text mode takes precedence |
 
 ### Content
 | Attribute | Description |
@@ -52,10 +55,14 @@ const { closeModal } = SWM.createModal({
 })
 
 // Open an HTML-defined modal
-SWM.openModal('#myModal')
+const handle = SWM.openModal('#myModal') // Returns a handle or undefined; no synthetic click
 
 // Close programmatic modal
 closeModal()
+
+// Lifecycle: auto-initialized in the browser; SSR imports are safe
+SWM.init()
+SWM.destroy() // Synchronously closes dialogs, restores page state, removes listeners
 ```
 
 ## Focus Areas

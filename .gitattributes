@@ -1,2 +1,2 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Keep source-map contents and generated assets reproducible across CI platforms.
+* text=auto eol=lf
