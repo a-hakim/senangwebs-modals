@@ -10,14 +10,15 @@ package: senangwebs-modals
 ## Quick Reference
 
 - **Purpose**: Modal dialog system with declarative HTML and JS API
-- **Entry**: `dist/swm.js` (UMD/CommonJS), `dist/swm.mjs` (ESM); import CSS explicitly
+- **Entry**: `src/js/swm.js` → `dist/swm.js` (UMD/CommonJS main), `dist/swm.mjs` (ESM module), `dist/swm.css` (import CSS explicitly)
+- **Global**: `SWM`
+- **Types**: `dist/swm.d.cts`, `dist/swm.d.mts`, `dist/swm.d.ts`, `dist/swm.css.d.ts`
 - **Dependencies**: none
-- **Scripts**: `npm run build`, `npm run dev`, `npm test`, `npm run test:browser`, `npm run test:package`, `npm run check`
-- **Release version**: 1.2.0
+- **Scripts**: `npm run build`, `npm run dev`, `npm run prepublishOnly`, `npm test`, `npm run test:browser`, `npm run test:install`, `npm run test:package`, `npm run check`
 
 ## Workflow
 
-Start in `C:\wamp64\www\sw-libraries\senangwebs-modals`. Read `README.md`, `package.json`, and touched source files. Match existing patterns, CSS prefix `swm-`.
+Work from the repository root. Read `README.md`, `package.json`, and the source files you will touch before editing. Match existing patterns and the `swm-` CSS prefix.
 
 ## HTML Data Attributes
 
@@ -87,5 +88,13 @@ SWM.destroy() // Synchronously closes dialogs, restores page state, removes list
 
 ```bash
 npm run build
-npm run prepublishOnly
+npm run test:package
+npm test                 # unit tests
+npm run test:browser     # after npm run test:install
+npm run prepublishOnly   # build + npm test + test:package
+npm run check            # build + npm test + test:package + test:browser
 ```
+
+`prepublishOnly` and `check` run the unit tests.
+
+Ask the user before running any unit tests, including scripts that run them, unless they have already allowed it in this session.
